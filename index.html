@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Julius' Restaurant | Restaurant Ordering</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">B</div>
+            <div>
+                <h2>Julius' Restaurant</h2>
+                <p>Restaurant System</p>
+            </div>
+        </div>
+
+        <p class="nav-label">MAIN MENU</p>
+
+        <nav>
+            <button class="nav-link active" data-page="dashboard">
+                <span>⌂</span> Dashboard
+            </button>
+
+            <button class="nav-link" data-page="new-order">
+                <span>＋</span> New Order
+            </button>
+
+            <button class="nav-link" data-page="pending">
+                <span>☷</span> Pending Orders
+            </button>
+
+            <button class="nav-link" data-page="results">
+                <span>▤</span> Scheduling Results
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="online-dot"></div>
+            <span>System Online</span>
+        </div>
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">RESTAURANT MANAGEMENT</p>
+                <h1 id="page-title">Dashboard</h1>
+                <p class="page-description" id="page-description">
+                    Manage your restaurant orders.
+                </p>
+            </div>
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="button primary" data-go="new-order">
+                    + New Order
+                </button>
+
+                <button class="button" id="reset-system"
+                        style="background: #b94b45; color: white;">
+                    Reset System
+                </button>
+            </div>
+        </header>
+
+
+        <!-- DASHBOARD -->
+
+        <section class="page active" id="dashboard">
+
+            <div class="welcome-panel">
+                <div>
+                    <p class="eyebrow light">WELCOME TO BITE & QUEUE</p>
+                    <h2>Good food, organized service.</h2>
+                    <p>
+                        Manage customer orders and let the system
+                        organize the preparation queue.
+                    </p>
+                    <button class="button light-button" data-go="new-order">
+                        Create an Order
+                    </button>
+                </div>
+
+                <div class="welcome-emoji">🍔</div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Overview</h2>
+                    <p>Current restaurant activity</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon green">☷</div>
+                    <p>Pending Orders</p>
+                    <h2 id="pending-count">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">✓</div>
+                    <p>Completed Orders</p>
+                    <h2 id="completed-count">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon yellow">₱</div>
+                    <p>Total Sales</p>
+                    <h2 id="total-sales">PHP 0</h2>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Recent Orders</h2>
+                    <p>Your latest customer transactions</p>
+                </div>
+
+                <button class="text-button" data-go="pending">
+                    View All
+                </button>
+            </div>
+
+            <div class="table-card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Lane</th>
+                            <th>Food Order</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recent-orders"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+
+        <!-- NEW ORDER -->
+
+        <section class="page" id="new-order">
+
+            <div class="order-layout">
+
+                <div class="menu-section">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Our Menu</h2>
+                            <p>Select your food and drinks</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-grid" id="menu-grid"></div>
+                </div>
+
+
+                <aside class="cart-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Current Order</h2>
+                            <p>Review your selected items</p>
+                        </div>
+                        <span class="cart-icon">🛒</span>
+                    </div>
+
+                    <h3 class="small-heading">Choose Customer Lane</h3>
+
+                    <div class="lane-options">
+                        <button class="lane-button active" data-lane="Regular">
+                            <strong>Regular Lane</strong>
+                            <small>Standard Priority</small>
+                        </button>
+
+                        <button class="lane-button" data-lane="Priority">
+                            <strong>Priority Lane</strong>
+                            <small>PWD, Senior Citizen, Pregnant</small>
+                        </button>
+                    </div>
+
+                    <div class="cart-items" id="cart-items">
+                        <div class="empty-cart">
+                            <span>🛍️</span>
+                            <p>Your cart is empty.</p>
+                            <small>Select an item to get started.</small>
+                        </div>
+                    </div>
+
+                    <div class="cart-details">
+                        <div>
+                            <span>Preparation Time</span>
+                            <strong id="cart-prep">0 minutes</strong>
+                        </div>
+                        <div class="total-row">
+                            <span>Total Amount</span>
+                            <strong id="cart-total">PHP 0</strong>
+                        </div>
+                    </div>
+
+                    <button class="button primary full-button" id="place-order">
+                        Place Order
+                    </button>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+
+        <!-- PENDING ORDERS -->
+
+        <section class="page" id="pending">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Pending Orders</h2>
+                    <p>Orders waiting for preparation scheduling</p>
+                </div>
+
+                <button class="button primary" id="process-orders">
+                    Process All Orders
+                </button>
+            </div>
+
+            <div class="table-card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Lane</th>
+                            <th>Food Order</th>
+                            <th>AT</th>
+                            <th>BT</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="pending-table-body"></tbody>
+                </table>
+            </div>
+
+            <div class="info-panel">
+                <strong>Scheduling Information</strong>
+                <p>
+                    Priority Lane orders are assigned priority 1,
+                    while Regular Lane orders are assigned priority 2.
+                    Lower priority numbers are served first.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- SCHEDULING RESULTS -->
+
+        <section class="page" id="results">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Scheduling Results</h2>
+                    <p>Non-Preemptive Priority Scheduling</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon green">⏱</div>
+                    <p>Average Waiting Time</p>
+                    <h2 id="average-waiting">0.00 min</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">◷</div>
+                    <p>Average Turnaround Time</p>
+                    <h2 id="average-turnaround">0.00 min</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon yellow">✓</div>
+                    <p>Processed Orders</p>
+                    <h2 id="processed-count">0</h2>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Service Order</h2>
+                    <p>Visual representation of the preparation sequence</p>
+                </div>
+            </div>
+
+            <div class="table-card gantt-card">
+                <div class="gantt-chart" id="gantt-chart">
+                    <p class="empty-message">No scheduling results yet.</p>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Final Results</h2>
+                    <p>Customer scheduling calculations</p>
+                </div>
+            </div>
+
+            <div class="table-card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Lane</th>
+                            <th>AT</th>
+                            <th>BT</th>
+                            <th>ST</th>
+                            <th>CT</th>
+                            <th>TAT</th>
+                            <th>WT</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="results-table-body"></tbody>
+                </table>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Customer Bills</h2>
+                    <p>Completed customer transactions</p>
+                </div>
+            </div>
+
+            <div class="table-card">
+                <div id="customer-bills" class="bill-list"></div>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+
+<script>
+
+let menu = {};
+let pendingOrders = [];
+let completedOrders = [];
+
+let cart = {};
+let selectedLane = "Regular";
+
+
+const pageInfo = {
+    dashboard: {
+        title: "Dashboard",
+        description: "Manage your restaurant orders."
+    },
+    "new-order": {
+        title: "New Order",
+        description: "Select items and create a customer order."
+    },
+    pending: {
+        title: "Pending Orders",
+        description: "Review customer orders before processing."
+    },
+    results: {
+        title: "Scheduling Results",
+        description: "View the results of priority scheduling."
+    }
+};
+
+
+async function api(url, options = {}) {
+    const response = await fetch(url, {
+        headers: {
+            "Content-Type": "application/json"
+        },
+        ...options
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.error || "Something went wrong.");
+    }
+
+    return data;
+}
+
+
+function currency(amount) {
+    return "PHP " + Number(amount).toLocaleString("en-PH");
+}
+
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    setTimeout(function() {
+        toast.classList.remove("show");
+    }, 3000);
+}
+
+
+function showPage(page) {
+    document.querySelectorAll(".page").forEach(function(section) {
+        section.classList.remove("active");
+    });
+
+    document.getElementById(page).classList.add("active");
+
+    document.querySelectorAll(".nav-link").forEach(function(button) {
+        button.classList.remove("active");
+    });
+
+    document.querySelector('[data-page="' + page + '"]').classList.add("active");
+
+    document.getElementById("page-title").textContent = pageInfo[page].title;
+    document.getElementById("page-description").textContent = pageInfo[page].description;
+
+    if (page === "dashboard") {
+        renderDashboard();
+    }
+
+    if (page === "new-order") {
+        renderMenu();
+        renderCart();
+    }
+
+    if (page === "pending") {
+        renderPending();
+    }
+
+    if (page === "results") {
+        renderResults();
+    }
+}
+
+
+async function loadData() {
+    const menuData = await api("/api/menu");
+    const orderData = await api("/api/orders");
+
+    menu = menuData;
+    pendingOrders = orderData.pending;
+    completedOrders = orderData.completed;
+
+    renderDashboard();
+}
+
+
+function getOrderDescription(order) {
+    return order.items.map(function(item) {
+        return item.name + " x" + item.quantity;
+    }).join(", ");
+}
+
+
+function renderDashboard() {
+    const allOrders = pendingOrders.concat(completedOrders);
+
+    let totalSales = 0;
+
+    allOrders.forEach(function(order) {
+        totalSales += order.total_price;
+    });
+
+    document.getElementById("pending-count").textContent = pendingOrders.length;
+    document.getElementById("completed-count").textContent = completedOrders.length;
+    document.getElementById("total-sales").textContent = currency(totalSales);
+
+    const recentOrders = allOrders.slice().reverse().slice(0, 5);
+
+    document.getElementById("recent-orders").innerHTML = recentOrders.map(function(order) {
+        return `
+            <tr>
+                <td>#${order.order_id}</td>
+                <td><span class="lane-tag ${order.lane.toLowerCase()}">${order.lane}</span></td>
+                <td>${getOrderDescription(order)}</td>
+                <td>${currency(order.total_price)}</td>
+            </tr>
+        `;
+    }).join("");
+
+    if (recentOrders.length === 0) {
+        document.getElementById("recent-orders").innerHTML =
+            '<tr><td colspan="4" class="empty-message">No orders yet.</td></tr>';
+    }
+}
+
+
+function renderMenu() {
+    const icons = {
+        "Burger": "🍔",
+        "Pizza": "🍕",
+        "Pasta": "🍝",
+        "Fried Chicken": "🍗",
+        "Fries": "🍟",
+        "Iced Tea": "🥤"
+    };
+
+    const menuGrid = document.getElementById("menu-grid");
+
+    menuGrid.innerHTML = Object.entries(menu).map(function(entry) {
+        const id = entry[0];
+        const food = entry[1];
+        const quantity = cart[id] || 0;
+
+        return `
+            <div class="food-card">
+                <div class="food-icon">${icons[food.name]}</div>
+
+                <h3>${food.name}</h3>
+                <p>${food.prep_time} min preparation</p>
+
+                <div class="food-bottom">
+                    <strong>${currency(food.price)}</strong>
+                    <button class="add-button" data-add="${id}">
+                        ${quantity > 0 ? "Add More +" : "Add +"}
+                    </button>
+                </div>
+
+                ${quantity > 0 ? `<small class="selected-count">${quantity} selected</small>` : ""}
+            </div>
+        `;
+    }).join("");
+}
+
+
+function renderCart() {
+    const cartItems = document.getElementById("cart-items");
+
+    let totalPrice = 0;
+    let totalPrep = 0;
+    let itemCount = 0;
+
+    let cartHTML = "";
+
+    Object.entries(cart).forEach(function(entry) {
+        const id = entry[0];
+        const quantity = entry[1];
+        const food = menu[id];
+
+        if (!food || quantity < 1) {
+            return;
+        }
+
+        itemCount += quantity;
+        totalPrice += food.price * quantity;
+        totalPrep += food.prep_time * quantity;
+
+        cartHTML += `
+            <div class="cart-item">
+                <div>
+                    <strong>${food.name}</strong>
+                    <small>${currency(food.price)} each</small>
+                </div>
+
+                <div class="quantity-control">
+                    <button data-change="${id}" data-amount="-1">−</button>
+                    <span>${quantity}</span>
+                    <button data-change="${id}" data-amount="1">+</button>
+                </div>
+
+                <strong>${currency(food.price * quantity)}</strong>
+            </div>
+        `;
+    });
+
+    if (itemCount === 0) {
+        cartHTML = `
+            <div class="empty-cart">
+                <span>🛍️</span>
+                <p>Your cart is empty.</p>
+                <small>Select an item to get started.</small>
+            </div>
+        `;
+    }
+
+    cartItems.innerHTML = cartHTML;
+
+    document.getElementById("cart-total").textContent = currency(totalPrice);
+    document.getElementById("cart-prep").textContent = totalPrep + " minutes";
+
+    document.querySelectorAll(".lane-button").forEach(function(button) {
+        button.classList.toggle(
+            "active",
+            button.dataset.lane === selectedLane
+        );
+    });
+}
+
+
+async function placeOrder() {
+    const items = Object.entries(cart).map(function(entry) {
+        return {
+            id: entry[0],
+            quantity: entry[1]
+        };
+    });
+
+    if (items.length === 0) {
+        showToast("Please add an item first.");
+        return;
+    }
+
+    try {
+        const data = await api("/api/orders", {
+            method: "POST",
+            body: JSON.stringify({
+                lane: selectedLane,
+                items: items
+            })
+        });
+
+        cart = {};
+
+        await loadData();
+
+        showToast("Order #" + data.order.order_id + " placed successfully!");
+
+        showPage("pending");
+
+    } catch (error) {
+        showToast(error.message);
+    }
+}
+
+
+function renderPending() {
+    const table = document.getElementById("pending-table-body");
+
+    table.innerHTML = pendingOrders.map(function(order) {
+        return `
+            <tr>
+                <td>#${order.order_id}</td>
+                <td><span class="lane-tag ${order.lane.toLowerCase()}">${order.lane}</span></td>
+                <td>${getOrderDescription(order)}</td>
+                <td>${order.arrival_time}</td>
+                <td>${order.burst_time} min</td>
+                <td>${currency(order.total_price)}</td>
+            </tr>
+        `;
+    }).join("");
+
+    if (pendingOrders.length === 0) {
+        table.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty-message">There are no pending orders.</td>
+            </tr>
+        `;
+    }
+}
+
+
+async function processOrders() {
+    if (pendingOrders.length === 0) {
+        showToast("There are no orders to process.");
+        return;
+    }
+
+    try {
+        await api("/api/process", {
+            method: "POST"
+        });
+
+        await loadData();
+
+        showPage("results");
+
+        showToast("All orders have been processed!");
+
+    } catch (error) {
+        showToast(error.message);
+    }
+}
+
+
+async function resetSystem() {
+    const confirmed = confirm(
+        "This will permanently delete all pending and completed orders and reset the order numbers. Continue?"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    try {
+        await api("/api/reset", {
+            method: "POST"
+        });
+
+        cart = {};
+        selectedLane = "Regular";
+
+        await loadData();
+        showPage("dashboard");
+        showToast("System has been reset successfully.");
+
+    } catch (error) {
+        showToast(error.message);
+    }
+}
+
+
+function renderResults() {
+    const count = completedOrders.length;
+
+    if (count === 0) {
+        document.getElementById("average-waiting").textContent = "0.00 min";
+        document.getElementById("average-turnaround").textContent = "0.00 min";
+        document.getElementById("processed-count").textContent = "0";
+
+        document.getElementById("gantt-chart").innerHTML =
+            '<p class="empty-message">No scheduling results yet.</p>';
+
+        document.getElementById("results-table-body").innerHTML = "";
+        document.getElementById("customer-bills").innerHTML =
+            '<p class="empty-message">No completed orders yet.</p>';
+
+        return;
+    }
+
+    let totalWaiting = 0;
+    let totalTurnaround = 0;
+    let totalBurst = 0;
+
+    completedOrders.forEach(function(order) {
+        totalWaiting += order.waiting_time;
+        totalTurnaround += order.turnaround_time;
+        totalBurst += order.burst_time;
+    });
+
+    document.getElementById("average-waiting").textContent =
+        (totalWaiting / count).toFixed(2) + " min";
+
+    document.getElementById("average-turnaround").textContent =
+        (totalTurnaround / count).toFixed(2) + " min";
+
+    document.getElementById("processed-count").textContent = count;
+
+
+    let ganttHTML = "";
+    let currentTime = 0;
+
+    completedOrders.forEach(function(order) {
+        const width = (order.burst_time / totalBurst) * 100;
+
+        ganttHTML += `
+            <div class="gantt-segment ${order.lane.toLowerCase()}"
+                 style="flex-grow:${width}"
+                 title="Order #${order.order_id}, ${order.burst_time} minutes">
+
+                <strong>#${order.order_id}</strong>
+                <small>${order.burst_time} min</small>
+            </div>
+        `;
+    });
+
+    document.getElementById("gantt-chart").innerHTML = `
+        <div class="gantt-labels">
+            <span>0</span>
+            <span>${completedOrders[count - 1].completion_time} minutes</span>
+        </div>
+        <div class="gantt-bars">${ganttHTML}</div>
+    `;
+
+
+    document.getElementById("results-table-body").innerHTML =
+        completedOrders.map(function(order) {
+            return `
+                <tr>
+                    <td>#${order.order_id}</td>
+                    <td>${order.lane}</td>
+                    <td>${order.arrival_time}</td>
+                    <td>${order.burst_time}</td>
+                    <td>${order.start_time}</td>
+                    <td>${order.completion_time}</td>
+                    <td>${order.turnaround_time}</td>
+                    <td>${order.waiting_time}</td>
+                </tr>
+            `;
+        }).join("");
+
+
+    document.getElementById("customer-bills").innerHTML =
+        completedOrders.map(function(order) {
+            return `
+                <div class="bill-item">
+                    <div>
+                        <strong>Order #${order.order_id}</strong>
+                        <p>${getOrderDescription(order)}</p>
+                    </div>
+
+                    <strong>${currency(order.total_price)}</strong>
+                </div>
+            `;
+        }).join("");
+}
+
+
+// Handle navigation and buttons
+
+document.addEventListener("click", function(event) {
+
+    const navButton = event.target.closest("[data-page]");
+
+    if (navButton) {
+        showPage(navButton.dataset.page);
+    }
+
+    const goButton = event.target.closest("[data-go]");
+
+    if (goButton) {
+        showPage(goButton.dataset.go);
+    }
+
+    const addButton = event.target.closest("[data-add]");
+
+    if (addButton) {
+        const id = addButton.dataset.add;
+
+        cart[id] = (cart[id] || 0) + 1;
+
+        renderMenu();
+        renderCart();
+    }
+
+    const changeButton = event.target.closest("[data-change]");
+
+    if (changeButton) {
+        const id = changeButton.dataset.change;
+        const amount = Number(changeButton.dataset.amount);
+
+        cart[id] = (cart[id] || 0) + amount;
+
+        if (cart[id] <= 0) {
+            delete cart[id];
+        }
+
+        renderMenu();
+        renderCart();
+    }
+
+    const laneButton = event.target.closest("[data-lane]");
+
+    if (laneButton) {
+        selectedLane = laneButton.dataset.lane;
+        renderCart();
+    }
+});
+
+
+document.getElementById("place-order").addEventListener("click", placeOrder);
+
+document.getElementById("process-orders").addEventListener("click", processOrders);
+document.getElementById("reset-system").addEventListener("click", resetSystem);
+
+
+loadData().then(function() {
+    showPage("dashboard");
+}).catch(function(error) {
+    showToast(error.message);
+});
+
+</script>
+
+</body>
+</html>
